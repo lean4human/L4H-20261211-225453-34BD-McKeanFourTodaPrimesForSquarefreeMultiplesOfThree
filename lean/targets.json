@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-225453-34BD-McKeanFourTodaPrimesForSquarefreeMultiplesOfThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an integer $m$, an odd prime $s$ is a Toda prime of $m$ if $s-1\\mid 4m$ and $\\gcd\\left(s,\\frac{4m}{s-1}\\right)=1$. Let $T(m)$ denote the set of Toda primes of $m$ and let $t(m)=|T(m)|$.\n\nProve or disprove that $t(n)\\ge 4$ for every positive integer $n$ satisfying the assumptions below.",
+          "title": "McKean’s conjecture on at least four Toda primes",
+          "value": "This conjecture asks for a fourth distinct Toda prime for odd squarefree multiples of three under the specified prime divisor conditions. McKean uses it to obtain conditional lower bounds for Toda primes of positive integers."
+        },
+        "zh": {
+          "statement": "设 $m$ 为整数。若奇素数 $s$ 满足 $s-1\\mid 4m$ 且 $\\gcd\\left(s,\\frac{4m}{s-1}\\right)=1$，则称 $s$ 为 $m$ 的 Toda 素数。记 $m$ 的 Toda 素数集合为 $T(m)$，并令 $t(m)=|T(m)|$。\n\n每个满足下列假设的正整数 $n$ 是否都有 $t(n)\\ge 4$？",
+          "title": "McKean 关于至少四个 Toda 素数的猜想",
+          "value": "这项猜想问，在指定的素因子条件下，三的奇无平方因子倍数是否有至少四个不同的 Toda 素数。McKean 以此为前提，推出正整数的 Toda 素数个数的若干下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stephen McKean"
+        ],
+        "locator": "Conjecture One dot Four on page two, using definition one dot one on page one.",
+        "path": "README.md",
+        "prior_credit": "Stephen McKean gives the definition and poses this conjecture in Toda primes. He gives heuristic and computational evidence in Section Four.",
+        "revision": "6808292bb8802ba2d3ae2206a453585cb8e29309",
+        "sha256": "82c518a56eacc019c79b601a2736d26c9a9338ff0d6292e0966c5a74adb270a8"
+      },
+      "state": "preparing",
+      "target_digest": "aa3c4ecbe14d889b91fe7d2d879f0d0b1b82235e52a77703493733e8816bdf0b"
+    }
+  }
 }
