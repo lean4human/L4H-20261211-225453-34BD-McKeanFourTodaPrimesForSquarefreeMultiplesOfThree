@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer $m$, an odd prime $s$ is a Toda prime of $m$ if $s-1\\mid 4m$ and $\\gcd\\left(s,\\frac{4m}{s-1}\\right)=1$.",
+      "id": "toda-prime-definition",
+      "lean_fragment": "let todaPrimes (n : ℕ) : Finset ℕ :=\n    (Finset.range (4 * n + 2)).filter fun p =>\n      p.Prime ∧ Odd p ∧ p - 1 ∣ 4 * n ∧ Nat.Coprime p (4 * n / (p - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The integer $n$ is odd, squarefree, and divisible by $3$.",
+      "id": "input-domain-and-assumptions",
+      "lean_fragment": "∀ n : ℕ, 0 < n → Odd n → Squarefree n → 3 ∣ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S=\\{5,7,13\\}$. The integer $n$ is odd, squarefree, and divisible by $3$.",
+      "id": "exceptional-set",
+      "lean_fragment": "let exceptionalPrimes : Finset ℕ := {5, 7, 13}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There exists $p\\in S$ such that $p\\mid n$ and $r\\nmid n$ for every $r\\in S\\setminus\\{p\\}$.",
+      "id": "exactly-one-exceptional-divisor",
+      "lean_fragment": "∃ p : ℕ, p ∈ exceptionalPrimes ∧ p ∣ n ∧\n      (∀ r : ℕ, r ∈ exceptionalPrimes → r ≠ p → ¬ (r ∣ n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For this $p$, there exists $q\\in T(3p)\\setminus S$ such that $q\\nmid n$.",
+      "id": "additional-toda-prime",
+      "lean_fragment": "∃ q : ℕ, q ∈ todaPrimes (3 * p) ∧ q ∉ exceptionalPrimes ∧ ¬ (q ∣ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T(m)$ denote the set of Toda primes of $m$ and let $t(m)=|T(m)|$.\n\nProve or disprove that $t(n)\\ge 4$ for every positive integer $n$ satisfying the assumptions below.",
+      "id": "toda-count-lower-bound",
+      "lean_fragment": "4 ≤ (todaPrimes n).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6808292bb8802ba2d3ae2206a453585cb8e29309",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition asks whether every positive odd squarefree multiple of three with exactly one divisor among five, seven and thirteen has at least four distinct Toda primes, provided an additional Toda prime of three times that divisor lies outside the three specified primes and does not divide the original input.",
+      "credit": "Stephen McKean defined Toda primes and proposed this conjecture in the first arXiv version of Toda primes. Section Four of that version gives his heuristic and computational evidence.",
+      "motivation": "McKean isolated this case in his attempt to show that every positive integer has a Toda prime. A fourth prime under these hypotheses would give him the lower bounds stated in the following conditional theorem.",
+      "statement": "For an integer $m$, an odd prime $s$ is a Toda prime of $m$ if $s-1\\mid 4m$ and $\\gcd\\left(s,\\frac{4m}{s-1}\\right)=1$. Let $T(m)$ denote the set of Toda primes of $m$ and let $t(m)=|T(m)|$.\n\nProve or disprove that $t(n)\\ge 4$ for every positive integer $n$ satisfying the assumptions below.",
+      "title": "McKean’s conjecture on at least four Toda primes"
+    },
+    "zh": {
+      "contribution": "本题询问，奇的无平方因子正整数若为三的倍数，且在五、七、十三中恰有一个因子，再有该因子的三倍所对应的一个 Toda 素数既不属于这三个素数也不整除原输入，是否必定有至少四个不同的 Toda 素数。",
+      "credit": "Stephen McKean 在《Toda 素数》的 arXiv 第一版定义了 Toda 素数并提出这一猜想。他在第四节给出了启发式论证与计算证据。",
+      "motivation": "McKean 尝试证明每个正整数都有 Toda 素数时，单独提出了这一情形。若能在这些假设下找到第四个 Toda 素数，即可按原文后续定理得到若干关于 Toda 素数个数的下界。",
+      "statement": "设 $m$ 为整数。若奇素数 $s$ 满足 $s-1\\mid 4m$ 且 $\\gcd\\left(s,\\frac{4m}{s-1}\\right)=1$，则称 $s$ 为 $m$ 的 Toda 素数。记 $m$ 的 Toda 素数集合为 $T(m)$，并令 $t(m)=|T(m)|$。\n\n每个满足下列假设的正整数 $n$ 是否都有 $t(n)\\ge 4$？",
+      "title": "McKean 关于至少四个 Toda 素数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-225453-34BD-McKeanFourTodaPrimesForSquarefreeMultiplesOfThree",
+  "review_scope": {
+    "boundary_cases": "The filter excludes two by oddness and its prime predecessors are positive. The universal target excludes zero. The witness conditions exclude inputs divisible by none or by multiple members of the fixed set, and equality at four satisfies the conclusion.",
+    "correspondence": {
+      "conclusion": "Every admissible input has at least four distinct Toda primes. The Lean inequality expresses the affirmative direction of the question.",
+      "correspondence": "The local finite set encodes the three exceptional primes. The universal exclusion gives uniqueness of the first witness. The second existential is nested under the first and uses that same first witness.",
+      "definitions": "The target filters bounded natural candidates by odd primality, divisibility of four times the input by the predecessor, and coprimality with the exact quotient. It uses finite-set cardinality for the number of Toda primes.",
+      "hypotheses": "The input is positive, odd, squarefree and divisible by three. Exactly one of five, seven and thirteen divides it. For that prime, the target requires a Toda prime of three times the prime which lies outside that set and does not divide the input.",
+      "reviewer": "site-review-EMCuEz2nJRGDIMyaJIwpqxvnK8sm086mSQhOwGlIcSA",
+      "scope": "The proposition covers McKean’s independently numbered Conjecture One dot Four. Section Four gives a reformulation and evidence. Theorem One dot Five invokes the conjecture as a premise.",
+      "source_statement": "Stephen McKean poses Conjecture One dot Four on page two of the first arXiv version of Toda primes, with Definition One dot One on page one."
+    },
+    "dependencies": "Target imports Mathlib and uses its natural divisibility, coprimality, prime, squarefree and finite-set definitions. The target does not import a prior result or assume the paper’s conditional conclusions.",
+    "domains": "Only positive arguments occur in the claim and in the Toda membership test for the second witness. For positive arguments the finite range is exhaustive. For an integer interpretation of the conjecture, taking absolute values preserves all hypotheses and Toda counts.",
+    "nonvacuity": "Take twenty-one for the input, seven for the unique dividing member, and twenty-nine for the additional Toda prime. Table One records the four Toda primes five, thirteen, twenty-nine and forty-three at twenty-one.",
+    "preparer": "site-publication-6808292bb8802ba2d3ae2206a453585cb8e29309",
+    "reviewer": "site-review-EMCuEz2nJRGDIMyaJIwpqxvnK8sm086mSQhOwGlIcSA",
+    "source_sha256": "82c518a56eacc019c79b601a2736d26c9a9338ff0d6292e0966c5a74adb270a8",
+    "target_digest": "aa3c4ecbe14d889b91fe7d2d879f0d0b1b82235e52a77703493733e8816bdf0b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stephen McKean"
+    ],
+    "locator": "Conjecture One dot Four on page two, using definition one dot one on page one.",
+    "path": "README.md",
+    "prior_credit": "Stephen McKean gives the definition and poses this conjecture in Toda primes. He gives heuristic and computational evidence in Section Four.",
+    "revision": "6808292bb8802ba2d3ae2206a453585cb8e29309",
+    "sha256": "82c518a56eacc019c79b601a2736d26c9a9338ff0d6292e0966c5a74adb270a8"
+  },
+  "source_digest": "82c518a56eacc019c79b601a2736d26c9a9338ff0d6292e0966c5a74adb270a8",
+  "sources": {
+    "README.md": {
+      "sha256": "82c518a56eacc019c79b601a2736d26c9a9338ff0d6292e0966c5a74adb270a8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let exceptionalPrimes : Finset ℕ := {5, 7, 13}\n  let todaPrimes (n : ℕ) : Finset ℕ :=\n    (Finset.range (4 * n + 2)).filter fun p =>\n      p.Prime ∧ Odd p ∧ p - 1 ∣ 4 * n ∧ Nat.Coprime p (4 * n / (p - 1))\n  ∀ n : ℕ, 0 < n → Odd n → Squarefree n → 3 ∣ n →\n    (∃ p : ℕ, p ∈ exceptionalPrimes ∧ p ∣ n ∧\n      (∀ r : ℕ, r ∈ exceptionalPrimes → r ≠ p → ¬ (r ∣ n)) ∧\n      (∃ q : ℕ, q ∈ todaPrimes (3 * p) ∧ q ∉ exceptionalPrimes ∧ ¬ (q ∣ n))) →\n    4 ≤ (todaPrimes n).card\n",
+    "state": "preparing",
+    "target_digest": "aa3c4ecbe14d889b91fe7d2d879f0d0b1b82235e52a77703493733e8816bdf0b"
+  },
+  "target_id": "proposition"
+}

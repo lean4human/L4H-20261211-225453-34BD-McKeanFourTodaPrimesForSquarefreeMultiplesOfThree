@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The oddness condition excludes two. A positive predecessor avoids any dependency on the value of natural division by zero.",
+      "clause": "toda-prime-definition",
+      "conclusion": "For a positive input the positive predecessor divides four times that input, so the bound in the range includes every Toda prime.",
+      "definitions": "Primality, oddness, divisibility by the predecessor and coprimality with the exact quotient are the four tests in Definition One dot One.",
+      "dependencies": "Mathlib supplies natural primality, parity, divisibility, coprimality and finite-set filtering. The definition is local to the target.",
+      "hypotheses": "An odd prime is at least three, so its predecessor is positive. The divisibility test makes natural division exact before the coprimality test.",
+      "nonvacuity": "At input twenty-one, the predecessor of twenty-nine divides eighty-four with quotient three, which is coprime to twenty-nine.",
+      "quantifiers": "The filter tests each possible prime separately for the supplied input and is reused at both arguments in the conjecture.",
+      "scope_and_credit": "The entire membership test comes from Stephen McKean, Toda primes, Definition One dot One on page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero fails positivity and oddness. If negative inputs are read into the source sentence, absolute value preserves parity, squarefreeness, divisibility and the gcd tests.",
+      "clause": "input-domain-and-assumptions",
+      "conclusion": "Each positive natural satisfying this domain and the later witness conditions must satisfy the lower bound, which applies to the same input.",
+      "definitions": "Squarefree on the naturals excludes prime squares dividing the input, which expresses the square-free condition of the source.",
+      "dependencies": "This clause uses Mathlib squarefreeness, parity and natural divisibility. The passage to absolute value uses the sign invariance of integer divisibility and gcd.",
+      "hypotheses": "The manuscript states positivity in the conclusion sentence. The next assumptions give exactly the three further conditions on the input.",
+      "nonvacuity": "The input twenty-one is positive, odd, squarefree and a multiple of three, and the original table supplies its Toda set.",
+      "quantifiers": "The positive natural input is universally quantified. Oddness, squarefreeness and divisibility by three are antecedents for that same input.",
+      "scope_and_credit": "The scope matches page two, Conjecture One dot Four. The paper discusses the range as positive prime products in Sections Three and Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The three entries are distinct. The prime three is excluded from this set and occurs separately as a required divisor of the input.",
+      "clause": "exceptional-set",
+      "conclusion": "The fixed set determines the witness conditions. The resulting lower bound counts every Toda prime of the input.",
+      "definitions": "The Lean finite set contains exactly five, seven and thirteen, the three primes written out in the source.",
+      "dependencies": "The finite set uses Mathlib natural numbers and finite-set notation, with all three entries explicit.",
+      "hypotheses": "The divisor p belongs to this set. The q witness is required to lie outside this same set, and the test on r ranges within it.",
+      "nonvacuity": "At input twenty-one, seven is the only member of the fixed set that divides the input, and twenty-nine lies outside the set.",
+      "quantifiers": "The finite set is fixed before the universal input and is shared by all of the bound witnesses and exclusions.",
+      "scope_and_credit": "McKean gives these exact three entries in the hypotheses of Conjecture One dot Four on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no dividing member, the existential condition fails. With two or more dividing members, the universal exclusion fails for each choice of p.",
+      "clause": "exactly-one-exceptional-divisor",
+      "conclusion": "The exact-one condition is an antecedent of the four-prime bound, with the same p passed to the next witness condition.",
+      "definitions": "Membership together with inequality to p implements the source set difference, and the final negation expresses nondivisibility.",
+      "dependencies": "The clause uses the fixed finite set and Mathlib natural divisibility. Its p is the one bound outside the next existential quantifier.",
+      "hypotheses": "The witness p must itself divide the input and each of the other two members must fail to divide it.",
+      "nonvacuity": "At input twenty-one, seven divides the input and neither five nor thirteen divides it, so the exact-one condition holds.",
+      "quantifiers": "One p is existentially quantified. The universal test applies to every r in the fixed set distinct from that p.",
+      "scope_and_credit": "The divisor and exclusion are both stated in the middle sentence of McKean’s Conjecture One dot Four on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The argument three times p is positive for each allowed p. An otherwise eligible q dividing the original input is excluded.",
+      "clause": "additional-toda-prime",
+      "conclusion": "Existence of such a witness is required before drawing the four-prime conclusion for the original input.",
+      "definitions": "The finite-set filter at three times p is precisely the Toda set at that argument. The other membership test performs the source set difference.",
+      "dependencies": "This clause uses the same local Toda filter, the fixed set and natural nondivisibility. Primality and oddness of q follow from filter membership.",
+      "hypotheses": "The q witness must meet all three tests simultaneously: Toda membership at three times p, exclusion from the fixed set, and nondivisibility of the input.",
+      "nonvacuity": "At input twenty-one with p equal to seven, twenty-nine is a Toda prime of twenty-one, lies outside the three specified primes and does not divide the input.",
+      "quantifiers": "The q witness is existential within the scope of the previously chosen p. The same original input is used in the nondivisibility test.",
+      "scope_and_credit": "The final hypothesis of page two, Conjecture One dot Four, gives this witness relative to the same p.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A count equal to four satisfies the stated conclusion. Counts below four would violate the bound on an input that satisfies the hypotheses.",
+      "clause": "toda-count-lower-bound",
+      "conclusion": "The manuscript says at least four, and the Lean comparison puts four on the lower side of the bound.",
+      "definitions": "Finite-set cardinality counts distinct elements of the complete Toda filter and implements McKean’s cardinality definition of the count.",
+      "dependencies": "Mathlib finite-set cardinality and the local exhaustive filter supply the count. The target imports only Mathlib.",
+      "hypotheses": "The bound follows as the consequent after positivity, parity, squarefreeness, divisibility by three and the two witness conditions.",
+      "nonvacuity": "Table One gives exactly four Toda primes at twenty-one, which is an admissible input and shows that equality is included.",
+      "quantifiers": "The bound is required for every input satisfying the antecedents. The count is taken at the universally quantified input.",
+      "scope_and_credit": "The cardinality is from McKean’s Definition One dot One and the lower bound is from his Conjecture One dot Four.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eece72d62dd026033903f8ddcc5544ec67c49bcf2736202dbd4432e18d4d3824",
+  "repository": "lean4human/L4H-20261211-225453-34BD-McKeanFourTodaPrimesForSquarefreeMultiplesOfThree",
+  "reviewer_operation": "site-review-EMCuEz2nJRGDIMyaJIwpqxvnK8sm086mSQhOwGlIcSA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Definition One dot One supplies odd primality, predecessor divisibility, coprimality of the exact quotient and cardinality. Conjecture One dot Four supplies the universal conclusion, the odd squarefree multiple of three condition, the unique divisor from the fixed three-prime set and the additional Toda witness for that same divisor. The positive natural encoding preserves the integer formulation by taking absolute values, and the bounded filter is exhaustive at both positive arguments. Theorem One dot Five explicitly assumes the conjecture and Section Four supplies heuristic and finite computational evidence.",
+  "source_digest": "82c518a56eacc019c79b601a2736d26c9a9338ff0d6292e0966c5a74adb270a8",
+  "target_id": "proposition"
+}
