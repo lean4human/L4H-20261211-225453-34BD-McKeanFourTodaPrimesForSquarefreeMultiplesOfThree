@@ -24,6 +24,30 @@
           "value": "这项猜想问，在指定的素因子条件下，三的奇无平方因子倍数是否有至少四个不同的 Toda 素数。McKean 以此为前提，推出正整数的 Toda 素数个数的若干下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The filter excludes two by oddness and its prime predecessors are positive. The universal target excludes zero. The witness conditions exclude inputs divisible by none or by multiple members of the fixed set, and equality at four satisfies the conclusion.",
+        "correspondence": {
+          "conclusion": "Every admissible input has at least four distinct Toda primes. The Lean inequality expresses the affirmative direction of the question.",
+          "correspondence": "The local finite set encodes the three exceptional primes. The universal exclusion gives uniqueness of the first witness. The second existential is nested under the first and uses that same first witness.",
+          "definitions": "The target filters bounded natural candidates by odd primality, divisibility of four times the input by the predecessor, and coprimality with the exact quotient. It uses finite-set cardinality for the number of Toda primes.",
+          "hypotheses": "The input is positive, odd, squarefree and divisible by three. Exactly one of five, seven and thirteen divides it. For that prime, the target requires a Toda prime of three times the prime which lies outside that set and does not divide the input.",
+          "reviewer": "site-review-EMCuEz2nJRGDIMyaJIwpqxvnK8sm086mSQhOwGlIcSA",
+          "scope": "The proposition covers McKean’s independently numbered Conjecture One dot Four. Section Four gives a reformulation and evidence. Theorem One dot Five invokes the conjecture as a premise.",
+          "source_statement": "Stephen McKean poses Conjecture One dot Four on page two of the first arXiv version of Toda primes, with Definition One dot One on page one."
+        },
+        "dependencies": "Target imports Mathlib and uses its natural divisibility, coprimality, prime, squarefree and finite-set definitions. The target does not import a prior result or assume the paper’s conditional conclusions.",
+        "domains": "Only positive arguments occur in the claim and in the Toda membership test for the second witness. For positive arguments the finite range is exhaustive. For an integer interpretation of the conjecture, taking absolute values preserves all hypotheses and Toda counts.",
+        "evidence": {
+          "audit_sha256": "55256b0e26c0e746b02edff8ea0292603cf1e42934a0b1a9b75962453e51df04",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eece72d62dd026033903f8ddcc5544ec67c49bcf2736202dbd4432e18d4d3824"
+        },
+        "nonvacuity": "Take twenty-one for the input, seven for the unique dividing member, and twenty-nine for the additional Toda prime. Table One records the four Toda primes five, thirteen, twenty-nine and forty-three at twenty-one.",
+        "preparer": "site-publication-6808292bb8802ba2d3ae2206a453585cb8e29309",
+        "reviewer": "site-review-EMCuEz2nJRGDIMyaJIwpqxvnK8sm086mSQhOwGlIcSA",
+        "source_sha256": "82c518a56eacc019c79b601a2736d26c9a9338ff0d6292e0966c5a74adb270a8",
+        "target_digest": "aa3c4ecbe14d889b91fe7d2d879f0d0b1b82235e52a77703493733e8816bdf0b"
+      },
       "source": {
         "authors": [
           "Stephen McKean"
@@ -34,7 +58,7 @@
         "revision": "6808292bb8802ba2d3ae2206a453585cb8e29309",
         "sha256": "82c518a56eacc019c79b601a2736d26c9a9338ff0d6292e0966c5a74adb270a8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "aa3c4ecbe14d889b91fe7d2d879f0d0b1b82235e52a77703493733e8816bdf0b"
     }
   }
